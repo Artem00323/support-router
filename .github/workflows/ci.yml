@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: |
@@ -26,7 +26,7 @@ jobs:
           .venv/bin/python scripts/evidence.py
           .venv/bin/python scripts/summary.py .local/proof/docker.log > artifacts/timing.json
           grep 'request_id' .local/proof/docker.log | sed 's/^[^{]*//' > artifacts/requests.jsonl
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: release-evidence

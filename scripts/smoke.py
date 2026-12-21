@@ -18,7 +18,7 @@ for _ in range(60):
     try:
         assert request("health") == {"status": "ok"}
         break
-    except URLError:
+    except (URLError, ConnectionError, TimeoutError):
         time.sleep(1)
 else:
     raise RuntimeError("Service unavailable")
