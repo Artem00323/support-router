@@ -22,11 +22,17 @@ jobs:
           bash scripts/demo.sh
       - run: bash scripts/container.sh 2>&1 | tee .local/proof/docker.log
         shell: bash
+      - run: |
+          .venv/bin/python scripts/evidence.py
+          .venv/bin/python scripts/summary.py .local/proof/docker.log > artifacts/timing.json
+          grep 'request_id' .local/proof/docker.log | sed 's/^[^{]*//' > artifacts/requests.jsonl
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: release-evidence
+          include-hidden-files: true
           path: |
+            artifacts/
             .local/proof/
             .local/work/**/report.json
             .local/work/**/metadata.json
