@@ -65,7 +65,7 @@ scikit-learn==1.6.1
 scipy==1.13.1
 six==1.17.0
 smmap==5.0.3
-sqlalchemy==2.1.10
+sqlalchemy==2.0.43
 sqlparse==0.6.1
 starlette==0.47.3
 threadpoolctl==3.8.0
