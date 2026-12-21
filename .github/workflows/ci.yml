@@ -1,0 +1,33 @@
+name: Verify release
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.txt
+          .venv/bin/python -m pytest -q
+          .venv/bin/python -m pipeline.gate v2
+      - run: |
+          python -m venv .air
+          .air/bin/pip install apache-airflow==2.10.5 --constraint https://raw.githubusercontent.com/apache/airflow/constraints-2.10.5/constraints-3.11.txt
+          bash scripts/demo.sh
+      - run: bash scripts/container.sh 2>&1 | tee .local/proof/docker.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: release-evidence
+          path: |
+            .local/proof/
+            .local/work/**/report.json
+            .local/work/**/metadata.json
+            .local/v*.json

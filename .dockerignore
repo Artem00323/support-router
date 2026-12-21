@@ -1,0 +1,12 @@
+*
+!app
+!app/*.py
+!policy.json
+!requirements-api.txt
+!.local
+.local/*
+!.local/v1.json
+!.local/v2.json
+!.local/releases
+!.local/releases/**
+**/__pycache__
