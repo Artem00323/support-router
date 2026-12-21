@@ -1,0 +1,98 @@
+[
+  {
+    "run_id": "manual__2025-01-01T00:00:00+00:00",
+    "task_id": "prepare",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-01T00:00:00+00:00",
+    "task_id": "evaluate",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-01T00:00:00+00:00",
+    "task_id": "validate",
+    "state": "failed",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-01T00:00:00+00:00",
+    "task_id": "publish",
+    "state": "upstream_failed",
+    "try_number": 0
+  },
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "prepare",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "evaluate",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "validate",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-02T00:00:00+00:00",
+    "task_id": "publish",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "prepare",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "evaluate",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "validate",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-03T00:00:00+00:00",
+    "task_id": "publish",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-04T00:00:00+00:00",
+    "task_id": "prepare",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-04T00:00:00+00:00",
+    "task_id": "evaluate",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-04T00:00:00+00:00",
+    "task_id": "validate",
+    "state": "success",
+    "try_number": 1
+  },
+  {
+    "run_id": "manual__2025-01-04T00:00:00+00:00",
+    "task_id": "publish",
+    "state": "success",
+    "try_number": 1
+  }
+]

@@ -44,3 +44,31 @@ def test_gate():
     assert passes(evaluate(train("v2")))
     assert not passes(evaluate(train("baseline")))
     assert not passes(dict(accuracy=1.0, invalid_ok=False))
+
+
+def test_eval_is_separate_and_balanced():
+    from collections import Counter
+    from app.model import rows
+    cases = rows("eval/cases.csv")
+    data = rows("data/train.csv")
+    assert len({c["id"] for c in cases}) == len(cases)
+    assert not {c["text"].casefold() for c in cases} & {r["text"].casefold() for r in data}
+    assert Counter(c["expected"] for c in cases) == dict(login=4, plan=4, bug=4, billing=4, reject=2)
+
+
+def test_failed_release_does_not_change_live_pointer(tmp_path, monkeypatch):
+    from pipeline import run
+    monkeypatch.setattr(run, "BASE", tmp_path)
+    monkeypatch.setenv("SOURCE_COMMIT", "unit-test")
+    folder = tmp_path / "job"
+    run.step("prepare", "v2", folder)
+    meta = folder / "metadata.json"
+    meta.write_text(json.dumps({**json.loads(meta.read_text()), "run_id": "failed"}))
+    (folder / "report.json").write_text(json.dumps(dict(run_id="failed", accuracy=0.75, invalid_ok=True)))
+    live = tmp_path / "v2.json"
+    live.write_text("previous")
+    for stage in ("validate", "publish"):
+        with pytest.raises(SystemExit, match="BLOCKED"):
+            run.step(stage, "v2", folder)
+    assert not (folder / "approved.json").exists()
+    assert live.read_text() == "previous"

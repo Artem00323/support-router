@@ -1,0 +1,11 @@
+{
+  "requests": 28,
+  "errors_4xx": 4,
+  "errors_5xx": 0,
+  "median_ms": 0.896,
+  "max_ms": 2.029,
+  "versions": [
+    "v1",
+    "v2"
+  ]
+}

@@ -1,0 +1,21 @@
+#13 naming to docker.io/library/support-router:a3be822 done
+{'version': 'v1', 'run_id': 'a34da284cdf540e58b2558bff5ccd948', 'registry': 1, 'commit': 'a3be82228c3478cc6bbd19c2483433f59886f17e'}
+{'label': 'login', 'confidence': 0.5160122956717534, 'version': 'v1'}
+{'label': 'billing', 'confidence': 0.4019718229408902, 'version': 'v1'}
+{'label': 'bug', 'confidence': 0.4455744030525969, 'version': 'v1'}
+{'label': 'plan', 'confidence': 0.5254445160671258, 'version': 'v1'}
+{'version': 'v2', 'run_id': '0cffb8893dc64a86b7413e8b6eb68c76', 'registry': 3, 'commit': 'a3be82228c3478cc6bbd19c2483433f59886f17e'}
+{'label': 'login', 'confidence': 0.7780628143347584, 'version': 'v2'}
+{'label': 'billing', 'confidence': 0.6013060103835458, 'version': 'v2'}
+{'label': 'bug', 'confidence': 0.6852115381819411, 'version': 'v2'}
+{'label': 'plan', 'confidence': 0.7761721890467177, 'version': 'v2'}
+{'version': 'v1', 'run_id': 'a34da284cdf540e58b2558bff5ccd948', 'registry': 1, 'commit': 'a3be82228c3478cc6bbd19c2483433f59886f17e'}
+{'label': 'login', 'confidence': 0.5160122956717534, 'version': 'v1'}
+{'label': 'billing', 'confidence': 0.4019718229408902, 'version': 'v1'}
+{'label': 'bug', 'confidence': 0.4455744030525969, 'version': 'v1'}
+{'label': 'plan', 'confidence': 0.5254445160671258, 'version': 'v1'}
+{'version': 'v2', 'run_id': '0cffb8893dc64a86b7413e8b6eb68c76', 'registry': 3, 'commit': 'a3be82228c3478cc6bbd19c2483433f59886f17e'}
+{'label': 'login', 'confidence': 0.7780628143347584, 'version': 'v2'}
+{'label': 'billing', 'confidence': 0.6013060103835458, 'version': 'v2'}
+{'label': 'bug', 'confidence': 0.6852115381819411, 'version': 'v2'}
+{'label': 'plan', 'confidence': 0.7761721890467177, 'version': 'v2'}

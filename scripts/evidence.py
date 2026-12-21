@@ -1,10 +1,11 @@
 """Export only aggregate and synthetic project data from the local run."""
 from pathlib import Path
 import sqlite3
+import sys
 import json
 
 root = Path(".local")
-output = Path("artifacts")
+output = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("artifacts")
 output.mkdir(exist_ok=True)
 
 
@@ -30,7 +31,10 @@ for version in ("v1", "v2"):
     save(version + ".json", json.loads((root / (version + ".json")).read_text()))
 
 events = []
-for log in sorted((root / "proof").glob("api-*.log")):
+logs = sorted((root / "proof").glob("api-*.log"))
+if not logs:
+    logs = list((root / "proof").glob("docker.log"))
+for log in logs:
     for line in log.read_text().splitlines():
         if "request_id" in line:
             events.append(json.loads(line[line.index("{"):]))

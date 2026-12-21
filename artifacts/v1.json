@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "commit": "dab7c85be21437378700a78f63fa43352cd7a72f",
+  "python": "3.11.18",
+  "sklearn": "1.6.1",
+  "model_sha": "ff301b763918499df811c5cb718672a927d8faf1a97bc932cefc767e2a09578d",
+  "train_sha": "724845c8e619742daed0aa83aa21ebf66d01cfb1dbf877c35d980a7fd897509b",
+  "eval_sha": "63f35e90ef00519c6ec43aaa0677f072c66eb901a434c8a2ca86a1040eb34560",
+  "policy_sha": "df681326135f10029d3de2afaa8097aed83902676eceed5663323518cb8c4ab7",
+  "parameters": "Pipeline(steps=[('tfidfvectorizer',\n                 TfidfVectorizer(analyzer='char_wb', ngram_range=(2, 5),\n                                 sublinear_tf=True)),\n                ('logisticregression',\n                 LogisticRegression(C=1, random_state=42))])",
+  "run_id": "4e21a333334342c7ae5425ec0a2006ab",
+  "registry": 1
+}
